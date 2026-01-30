@@ -1,0 +1,96 @@
+:root {
+    --bg-color: #020617;
+    --accent-color: #38bdf8;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #f8fafc;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1e293b 0%, #020617 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-primary);
+}
+
+.glass-wrapper {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+h1 {
+    font-weight: 200;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+#sudoku-board {
+    display: grid;
+    grid-template-columns: repeat(9, 50px);
+    gap: 0;
+    border: 3px solid var(--accent-color);
+    margin: 20px auto;
+}
+
+.cell {
+    width: 50px;
+    height: 50px;
+    background: transparent;
+    border: 0.5px solid var(--glass-border);
+    color: white;
+    text-align: center;
+    font-size: 1.5rem;
+    outline: none;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.cell:focus {
+    background: rgba(56, 189, 248, 0.15);
+}
+
+/* Thicker borders for the 3x3 subgrids */
+.cell:nth-child(3n) { border-right: 3px solid var(--accent-color); }
+.cell:nth-child(9n) { border-right: none; }
+.cell:nth-child(n+19):nth-child(-n+27),
+.cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 3px solid var(--accent-color); }
+
+.controls {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary { background: var(--accent-color); color: var(--bg-color); }
+.secondary { background: transparent; border: 1px solid var(--accent-color); color: var(--accent-color); }
+
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3); }
+#sudoku-board {
+    /* ... existing styles ... */
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cell.fixed {
+    color: #64748b; /* Gray color for fixed numbers */
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.02);
+}
